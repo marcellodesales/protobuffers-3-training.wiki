@@ -29,5 +29,10 @@ complex/       enumerations/  simple/
 
 * https://github.com/marcellodesales/protobuf-example-java
 
-6. Create Deserializer Util
-7. Create small factory methods to use the Builder classes
+6. Learnings
+* Create Deserializer Util
+* Create a JSon Serializer for debugging
+  * https://stackoverflow.com/questions/28545401/java-json-protobuf-back-conversion/57216530#57216530
+* Create small factory methods to use the Builder classes
+* Enums MUST start with `UNKNOWN` at tag 0
+  * Or else it does NOT show the first ENUM value
