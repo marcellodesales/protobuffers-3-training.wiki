@@ -41,6 +41,8 @@ complex/       enumerations/  simple/
 * Go to https://developers.google.com/protocol-buffers/docs/javatutorial for in-depth tutorial
 * Use integer values according to the values
   * If negative values are used, consider using 
+* Java Generics Deserializer: https://stackoverflow.com/questions/44134712/generic-protobuf-deserializer-in-java/44136125#44136125
+* Java Json Util: https://stackoverflow.com/questions/28545401/java-json-protobuf-back-conversion/57216530#57216530
 
 # Control and Data Structures
 
