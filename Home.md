@@ -1,6 +1,7 @@
 Welcome to the protobuffers-3-training wiki!
 
-https://intuit.udemy.com/protocol-buffers/learn/lecture/9936038#overview
+* Training: https://intuit.udemy.com/protocol-buffers/learn/lecture/9936038#overview
+* Docs: https://developers.google.com/protocol-buffers/docs/proto3
 
 1. Install Protoc compiler
 
@@ -102,3 +103,9 @@ service SearchService {
 
 * How Proto Buffers are encoded for the wire 
 * Look at https://developers.google.com/protocol-buffers/docs/encoding
+
+# Examples
+
+* https://github.com/protocolbuffers/protobuf/tree/master/examples
+* https://github.com/googleapis/googleapis/tree/master/google/type
+* Source code of Protobuf https://github.com/protocolbuffers/protobuf/tree/master/src/google/protobuf
