@@ -28,3 +28,6 @@ complex/       enumerations/  simple/
 5. Review Java Sample
 
 * https://github.com/marcellodesales/protobuf-example-java
+
+6. Create Deserializer Util
+7. Create small factory methods to use the Builder classes
