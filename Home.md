@@ -36,3 +36,4 @@ complex/       enumerations/  simple/
 * Create small factory methods to use the Builder classes
 * Enums MUST start with `UNKNOWN` at tag 0
   * Or else it does NOT show the first ENUM value
+* Go to https://developers.google.com/protocol-buffers/docs/javatutorial for in-depth tutorial
