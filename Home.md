@@ -37,3 +37,17 @@ complex/       enumerations/  simple/
 * Enums MUST start with `UNKNOWN` at tag 0
   * Or else it does NOT show the first ENUM value
 * Go to https://developers.google.com/protocol-buffers/docs/javatutorial for in-depth tutorial
+* Use integer values according to the values
+  * If negative values are used, consider using 
+* Control and Data Structures
+  * Use `oneof` to indicate or fields
+  * Use `map<string, Result> results = 2` for mapping, which can't be `repeated` nor ordered.
+  * Well-known types includes `Timestamp`
+
+```protobuf
+import "google/protobuf/timestamp.proto";
+
+message MyMessage {
+  google.protobuf.Timestamp time = 1;
+}
+```
