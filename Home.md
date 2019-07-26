@@ -29,7 +29,8 @@ complex/       enumerations/  simple/
 
 * https://github.com/marcellodesales/protobuf-example-java
 
-6. Learnings
+# Learnings
+
 * Create Deserializer Util
 * Create a JSon Serializer for debugging
   * https://stackoverflow.com/questions/28545401/java-json-protobuf-back-conversion/57216530#57216530
@@ -39,15 +40,65 @@ complex/       enumerations/  simple/
 * Go to https://developers.google.com/protocol-buffers/docs/javatutorial for in-depth tutorial
 * Use integer values according to the values
   * If negative values are used, consider using 
-* Control and Data Structures
-  * Use `oneof` to indicate or fields
-  * Use `map<string, Result> results = 2` for mapping, which can't be `repeated` nor ordered.
-  * Well-known types includes `Timestamp`
+
+# Control and Data Structures
+
+* Use `oneof` to indicate or fields
+* Use `map<string, Result> results = 2` for mapping, which can't be `repeated` nor ordered.
+* Well-known types includes `Timestamp` and `Duration`.
 
 ```protobuf
 import "google/protobuf/timestamp.proto";
+import "google/protobuf/duration.proto";
 
 message MyMessage {
-  google.protobuf.Timestamp time = 1;
+  google.protobuf.Timestamp time = 1; // `seconds` or `nanoseconds` (UTC)
+  google.protobuf.Duration validity = 2;
 }
 ```
+
+# Options
+
+* Use Protocol Buffers Options for the protoc compiler for options during the code generation of language-specific  things
+
+```protobuf
+option java_multiple_files = true;
+option go_package = "github.com/golang/protobuf/ptypes/duration";
+```
+
+# Style
+
+* Use language style guides https://developers.google.com/protocol-buffers/docs/style
+  * Uber's documentation in a single file https://github.com/uber/prototool/blob/dev/etc/style/uber1/uber1.proto
+
+# Services
+
+* gRPC uses services to implement 
+* Protocol buffer request and response are the payload
+
+```protobuf
+syntax = "proto3"
+
+message SearchRequest {
+  uint64 user_id = 1;
+}
+
+message UserProfile {
+  uint64 user_id = 1;
+  string name = 2;
+  string address = 3;
+}
+
+message SearchResult {
+  UserProfile user = 1
+}
+
+service SearchService {
+  rpc Search (SearchRequest) returns (SearchResponse);
+}
+```
+
+# Enconding
+
+* How Proto Buffers are encoded for the wire 
+* Look at https://developers.google.com/protocol-buffers/docs/encoding
